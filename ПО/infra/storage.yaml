@@ -1,0 +1,49 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata: {name: kubestate}
+provisioner: kubernetes.io/no-provisioner
+reclaimPolicy: Retain
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata: {name: ledger-0}
+spec:
+  capacity: {storage: 128Mi}
+  accessModes: [ReadWriteOnce]
+  storageClassName: kubestate
+  persistentVolumeReclaimPolicy: Retain
+  claimRef: {namespace: kubestate-demo, name: data-ledger-0}
+  hostPath: {path: /kubestate/ledger-0, type: Directory}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata: {name: ledger-1}
+spec:
+  capacity: {storage: 128Mi}
+  accessModes: [ReadWriteOnce]
+  storageClassName: kubestate
+  persistentVolumeReclaimPolicy: Retain
+  claimRef: {namespace: kubestate-demo, name: data-ledger-1}
+  hostPath: {path: /kubestate/ledger-1, type: Directory}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata: {name: ledger-2}
+spec:
+  capacity: {storage: 128Mi}
+  accessModes: [ReadWriteOnce]
+  storageClassName: kubestate
+  persistentVolumeReclaimPolicy: Retain
+  claimRef: {namespace: kubestate-demo, name: data-ledger-2}
+  hostPath: {path: /kubestate/ledger-2, type: Directory}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata: {name: ledger-3}
+spec:
+  capacity: {storage: 128Mi}
+  accessModes: [ReadWriteOnce]
+  storageClassName: kubestate
+  persistentVolumeReclaimPolicy: Retain
+  claimRef: {namespace: kubestate-demo, name: data-ledger-3}
+  hostPath: {path: /kubestate/ledger-3, type: Directory}

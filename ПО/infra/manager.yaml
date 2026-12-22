@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: manager-db, namespace: kubestate-demo}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: standard
+  resources:
+    requests: {storage: 512Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: manager, namespace: kubestate-demo}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: manager}
+  template:
+    metadata:
+      labels: {app: manager}
+    spec:
+      serviceAccountName: manager
+      containers:
+      - name: manager
+        image: kubestate:3
+        imagePullPolicy: IfNotPresent
+        env:
+        - {name: MODE, value: REAL}
+        - {name: DB, value: /data/state.db}
+        ports: [{containerPort: 8000}]
+        resources:
+          requests: {cpu: 100m, memory: 128Mi}
+          limits: {cpu: 750m, memory: 512Mi}
+        readinessProbe:
+          tcpSocket: {port: 8000}
+          periodSeconds: 3
+        volumeMounts:
+        - {name: database, mountPath: /data}
+      volumes:
+      - name: database
+        persistentVolumeClaim: {claimName: manager-db}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: manager, namespace: kubestate-demo}
+spec:
+  selector: {app: manager}
+  ports: [{port: 8000}]
+
+

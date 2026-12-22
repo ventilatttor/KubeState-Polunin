@@ -1,0 +1,5 @@
+# Имена должны совпадать с манифестами стенда и разрешениями RBAC.
+namespace = "kubestate-demo"
+workload = "ledger"
+workers = ["kubestate-worker", "kubestate-worker2"]
+interval = 16
